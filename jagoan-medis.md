@@ -1,6 +1,6 @@
 # Kebijakan Privasi — Jagoan Medis: Teka-Teki Silang
 
-**Terakhir diperbarui:** 18 Agustus 2026
+**Terakhir diperbarui:** 27 Agustus 2026
 
 flugel100 studio ("kami") mengoperasikan aplikasi mobile & web **Jagoan Medis: Teka-Teki Silang** ("Aplikasi"). Halaman ini menjelaskan bagaimana kami menangani informasi saat Anda menggunakan Aplikasi.
 
@@ -8,94 +8,132 @@ flugel100 studio ("kami") mengoperasikan aplikasi mobile & web **Jagoan Medis: T
 
 ## Ringkasan Singkat
 
-Jagoan Medis: Teka-Teki Silang adalah game edukasi teka-teki silang bertema medis. Aplikasi ini **tidak meminta akun, login, atau data pribadi apapun**. Progres permainan disimpan hanya di perangkat Anda sendiri, tidak pernah dikirim ke server kami. Aplikasi **mengirim data analitik pemakaian anonim** (termasuk Advertising ID) ke Firebase Analytics — rinciannya di bagian 1c.
+Jagoan Medis: Teka-Teki Silang adalah game edukasi teka-teki silang bertema medis. Aplikasi ini **tidak meminta akun, login, atau data pribadi apapun**.
+
+Sejak 27 Agustus 2026, Aplikasi **tidak lagi mengumpulkan data analitik** dan **tidak membaca ID pengiklanan (Advertising ID)** perangkat Anda. Firebase Analytics sudah dicabut sepenuhnya dari Aplikasi, beserta izin `AD_ID` yang menyertainya.
+
+Progres permainan disimpan di perangkat Anda sendiri. Khusus di versi web (CrazyGames), progres juga dicadangkan lewat Modul Data CrazyGames — lihat bagian 1c.
 
 ---
 
 ## 1. Informasi yang Kami Kumpulkan
 
 ### a. Data yang Disimpan Secara Lokal di Perangkat Anda
-Aplikasi menyimpan data berikut **hanya di perangkat Anda**, tidak dikirim ke server kami:
+
+Aplikasi menyimpan data berikut **di perangkat Anda**:
+
 - Progres jawaban teka-teki silang
 - Status puzzle yang sudah diselesaikan
+- XP, level, dan runtutan harian
+- Pengaturan (bahasa, suara, getaran, tema)
+- Penanda bahwa paket Spesialis sudah dibeli
 
-Data ini akan terhapus jika Anda meng-uninstall aplikasi.
+Data ini akan terhapus jika Anda meng-uninstall Aplikasi.
 
-### b. Konten Puzzle (satu arah, dari server ke Aplikasi)
-Aplikasi mengambil daftar soal teka-teki silang (pertanyaan & struktur grid) dari database kami supaya konten bisa diperbarui tanpa perlu update Aplikasi. Ini murni pengambilan data — Aplikasi tidak mengirim data apapun tentang Anda ke database ini.
+### b. Konten Puzzle
 
-### c. Analitik Penggunaan
-**Aplikasi menggunakan Firebase Analytics (Google)** untuk memahami fitur mana yang benar-benar dipakai, supaya pengembangan diarahkan ke bagian yang paling dimainkan.
+Seluruh 400 soal teka-teki silang **ikut dibundel di dalam Aplikasi** dan dibaca langsung dari perangkat Anda. Aplikasi tidak perlu terhubung ke internet untuk dimainkan.
 
-Yang dikirim adalah kejadian di dalam permainan, tanpa identitas Anda:
+Sebagai cadangan — kalau berkas bundel gagal dibaca — Aplikasi dapat mengambil soal dari database Firestore kami. Ini murni pengambilan data satu arah: Aplikasi tidak mengirim data apapun tentang Anda ke database ini.
 
-| Kejadian | Data yang menyertainya |
-|---|---|
-| Memilih kategori | nama kategori |
-| Membuka puzzle | id & judul puzzle, kategori |
-| Menyelesaikan puzzle | id & judul puzzle, kategori, jumlah kata, jumlah hint yang dipakai, lama pengerjaan |
-| Meminta hint | id puzzle, jumlah hint yang sudah dipakai |
+### c. Cadangan Progres di CrazyGames (khusus versi web)
 
-Selain itu Firebase Analytics secara bawaan mengumpulkan data standar: jenis perangkat & versi sistem operasi, bahasa, perkiraan wilayah umum (dari alamat IP), sebuah **ID instalasi acak** yang dibuat khusus untuk pemasangan Aplikasi ini, dan **ID pengiklanan perangkat (Advertising ID)**.
+Di versi web yang berjalan di CrazyGames, progres permainan Anda dicadangkan lewat **Modul Data CrazyGames**, supaya tidak hilang saat berganti perangkat atau membersihkan peramban. Yang disimpan hanya progres permainan (puzzle yang selesai, XP, pengaturan) — tidak ada identitas Anda di dalamnya.
 
-Yang **tidak pernah** dikirim: nama, email, nomor telepon, kontak, lokasi presisi, isi jawaban yang Anda ketik, maupun progres permainan Anda.
+Modul Data dikelola oleh CrazyGames sesuai [kebijakan privasi mereka](https://www.crazygames.com/privacy).
 
-Data ini dikelola sesuai [kebijakan privasi Google](https://policies.google.com/privacy).
+Di versi Android (Google Play), fitur ini tidak ada. Progres hanya ada di perangkat Anda.
+
+### d. Pembelian di Dalam Aplikasi
+
+Aplikasi menawarkan satu pembelian sekali-bayar untuk membuka kategori **Spesialis**. Pembayaran diproses sepenuhnya oleh **Google Play Billing**.
+
+**Kami tidak pernah menerima, melihat, atau menyimpan nomor kartu, data rekening, maupun detail pembayaran Anda.** Yang disimpan Aplikasi hanyalah satu penanda di perangkat Anda bahwa pembelian sudah berhasil.
+
+Transaksi dikelola Google sesuai [kebijakan privasi Google](https://policies.google.com/privacy).
 
 ---
 
-## 2. Bagaimana Kami Menggunakan Informasi
+## 2. Yang TIDAK Kami Kumpulkan
 
-Informasi yang diproses digunakan semata-mata untuk:
-- Menjalankan fungsi inti permainan (progres, status selesai)
-- Menampilkan konten puzzle terbaru
+Dinyatakan secara tegas, karena ketiadaan pengumpulan data juga informasi yang berhak Anda ketahui:
 
-Kami **tidak**:
-- Menjual data Anda ke pihak ketiga
-- Mengumpulkan lokasi, kontak, foto, atau data sensitif lainnya
-- Meminta akun atau login apapun
+- **Tidak ada analitik.** Tidak ada Firebase Analytics, Google Analytics, atau layanan pengukuran pemakaian apapun.
+- **Tidak ada Advertising ID.** Aplikasi tidak membaca ID pengiklanan perangkat, dan izin `AD_ID` tidak lagi ada di Aplikasi.
+- **Tidak ada iklan.** Tidak ada jaringan iklan yang terpasang di Aplikasi saat ini.
+- **Tidak ada akun.** Tidak ada nama, email, nomor telepon, atau kata sandi yang diminta.
+- **Tidak ada lokasi, kontak, foto, mikrofon, atau kamera.**
+- **Tidak ada data kesehatan.** Aplikasi tidak menanyakan dan tidak menyimpan informasi kesehatan apapun tentang Anda.
+
+Kami juga **tidak menjual data apapun ke pihak ketiga**.
 
 ---
 
 ## 3. Pihak Ketiga
 
-Aplikasi ini menggunakan/berencana menggunakan layanan berikut:
-
 | Layanan | Tujuan | Status | Kebijakan Privasi |
 |---|---|---|---|
-| Google Firebase (Firestore) | Menyimpan & mengirim konten puzzle (baca-saja) | Aktif | [policies.google.com/privacy](https://policies.google.com/privacy) |
-| Google Firebase Analytics | Mengukur pemakaian fitur; mengumpulkan Advertising ID | **Aktif** | [policies.google.com/privacy](https://policies.google.com/privacy) |
-| AppLovin MAX | Menampilkan iklan (banner, iklan sela, iklan berhadiah untuk hint) | **Belum aktif** per tanggal pembaruan di atas | [applovin.com/privacy](https://www.applovin.com/privacy/) |
+| Google Play Billing | Memproses pembelian paket Spesialis | **Aktif** (Android) | [policies.google.com/privacy](https://policies.google.com/privacy) |
+| Google Firebase (Firestore) | Cadangan pengambilan konten puzzle (baca-saja) | Aktif | [policies.google.com/privacy](https://policies.google.com/privacy) |
+| CrazyGames Data Module | Mencadangkan progres permainan | Aktif (web saja) | [crazygames.com/privacy](https://www.crazygames.com/privacy) |
+| Google Firebase Analytics | — | **Dicabut 27 Agustus 2026** | — |
 
-Begitu AppLovin MAX aktif, iklan berhadiah (hint) hanya muncul kalau Anda sengaja menekan tombol untuk memintanya — tidak pernah otomatis.
-
----
-
-## 4. Hak Anda
-
-Anda dapat menghapus semua data lokal dengan meng-uninstall aplikasi kapan saja.
+Kalau suatu saat kami menambahkan iklan atau layanan lain, halaman ini akan diperbarui **sebelum** layanan tersebut aktif.
 
 ---
 
-## 5. Keamanan Data
+## 4. Izin Aplikasi (Android)
 
-Karena data permainan disimpan secara lokal di perangkat Anda (bukan di server kami) dan Aplikasi tidak meminta akun, risiko kebocoran data terpusat sangat minim. Konten puzzle di database bersifat baca-saja bagi Aplikasi.
+Aplikasi meminta izin sesedikit mungkin:
+
+| Izin | Untuk apa |
+|---|---|
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Cadangan pengambilan konten puzzle |
+| `VIBRATE` | Getaran halus saat jawaban benar/salah |
+| `com.android.vending.BILLING` | Pembelian paket Spesialis |
+
+Tidak ada izin lokasi, kontak, penyimpanan, kamera, mikrofon, maupun `AD_ID`.
 
 ---
 
-## 6. Usia Pengguna
+## 5. Hak Anda
 
-Aplikasi ini game edukasi umum, bukan aplikasi yang secara khusus ditujukan untuk anak-anak di bawah 13 tahun. Kami tidak secara sengaja mengumpulkan data dari anak di bawah usia tersebut.
+Anda dapat menghapus seluruh data lokal dengan meng-uninstall Aplikasi kapan saja. Karena Aplikasi tidak meminta akun dan tidak mengirim data pribadi ke kami, tidak ada data Anda di sisi kami yang perlu dihapus.
+
+Untuk pembelian, permintaan pengembalian dana mengikuti kebijakan Google Play.
 
 ---
 
-## 7. Perubahan Kebijakan
+## 6. Keamanan Data
+
+Data permainan disimpan secara lokal di perangkat Anda, bukan di server kami, dan Aplikasi tidak meminta akun — jadi tidak ada basis data terpusat berisi informasi pengguna yang bisa bocor. Konten puzzle di Firestore bersifat baca-saja bagi Aplikasi.
+
+---
+
+## 7. Usia Pengguna
+
+Aplikasi ini game edukasi umum, ditujukan untuk pelajar dan tenaga kesehatan. Aplikasi ini bukan aplikasi yang secara khusus ditujukan untuk anak-anak di bawah 13 tahun, dan kami tidak secara sengaja mengumpulkan data dari anak di bawah usia tersebut.
+
+---
+
+## 8. Bukan Nasihat Medis
+
+Jagoan Medis adalah permainan edukasi. Aplikasi ini **bukan alat diagnosis dan bukan sumber nasihat medis**. Jangan gunakan isinya sebagai dasar keputusan klinis.
+
+---
+
+## 9. Perubahan Kebijakan
 
 Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan akan dipublikasikan di halaman ini dengan tanggal pembaruan terbaru.
 
+**Riwayat perubahan:**
+
+- **27 Agustus 2026** — Firebase Analytics dan pembacaan Advertising ID dicabut sepenuhnya. Ditambahkan bagian pembelian dalam aplikasi (Google Play Billing), cadangan progres CrazyGames, dan daftar izin Android.
+- **18 Agustus 2026** — Versi pertama.
+
 ---
 
-## 8. Kontak
+## 10. Kontak
 
 Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini, hubungi kami di:
 
